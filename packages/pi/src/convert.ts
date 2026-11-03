@@ -12,6 +12,7 @@ import {
   googleToolParameters,
   piGeminiToolParameters,
 } from './google-tool-schema.ts'
+import { preparePiContext } from './request-compat.ts'
 
 type InlineImage = { inlineData: { mimeType: string; data: string } }
 type GeminiPart =
@@ -243,6 +244,7 @@ export function buildGeminiRequest(
   context: Context,
   options?: BuildGeminiRequestOptions,
 ): GeminiRequest {
+  context = preparePiContext(context)
   const { systemPrompt, tools } = resolveInstructionState(context)
   return {
     generationConfig: options?.generationConfig ?? {},
